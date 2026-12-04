@@ -13,6 +13,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/static/vaani.css">
+<!-- set before first paint, so a saved light theme never flashes dark -->
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("vaani_theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");}catch(e){}</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -50,6 +52,7 @@
         <li><a href="#/contribute">Contribute</a></li>
         <li><a href="#/about">About</a></li>
       </ul>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light mode">☀</button>
       <div class="nav__actions" id="navGuest">
         <a class="btn btn--secondary" href="#/login">Login</a>
         <a class="btn btn--primary" href="#/register">Get Started</a>
@@ -196,16 +199,17 @@
 <!-- ================= CONTRIBUTE (public) ================= -->
 <section class="page" data-page="contribute" data-title="Contribute your voice | VAANI" tabindex="-1" hidden>
   <div class="wrap">
-    <div class="page-head"><p class="eyebrow">VAANI Voice Lab</p><h1>Every voice adds a new perspective</h1>
-      <p class="lead">Help us build speech technology that understands more people. Record short prompts in your language, tell us what you said, and earn reward points.</p>
-      <div class="btn-row btn-row--stack"><a class="btn btn--primary" href="#/app/voice-lab">Start recording</a><a class="btn btn--secondary" href="#/privacy">How your data is used</a></div></div>
+    <div class="page-head"><div class="lang-switch"><label for="contribLang">Language / भाषा</label><select id="contribLang"><option value="en">English</option><option value="hi" lang="hi">हिन्दी</option></select></div>
+      <p class="eyebrow">VAANI Voice Lab</p><h1 data-hi="हर आवाज़ एक नया नज़रिया जोड़ती है">Every voice adds a new perspective</h1>
+      <p class="lead" data-hi="ऐसी वाक् तकनीक बनाने में हमारी मदद करें जो ज़्यादा लोगों को समझे। अपनी भाषा में छोटे वाक्य रिकॉर्ड करें, बताएँ कि आपने क्या कहा, और रिवॉर्ड पॉइंट कमाएँ।">Help us build speech technology that understands more people. Record short prompts in your language, tell us what you said, and earn reward points.</p>
+      <div class="btn-row btn-row--stack"><a class="btn btn--primary" href="#/app/voice-lab" data-hi="रिकॉर्डिंग शुरू करें">Start recording</a><a class="btn btn--secondary" href="#/privacy" data-hi="आपके डेटा का उपयोग कैसे होता है">How your data is used</a></div></div>
     <div class="grid grid--3" style="padding-bottom:40px">
-      <div class="card"><h3>Any language you speak</h3><p>Record in English, Hindi, Hinglish, Punjabi, Bengali, Marathi, Gujarati, Tamil, Telugu, Kannada, Malayalam, Urdu or another language, in the script you use.</p></div>
-      <div class="card"><h3>You write the transcript</h3><p>What you were asked to say and what you actually said are kept separately. Your transcript is the ground truth.</p></div>
-      <div class="card"><h3>Rewards, honestly</h3><p>Each accepted recording earns 10 points, and every 50 points generates a reward code. Redemption depends on future partner integration.</p></div>
+      <div class="card"><h3 data-hi="आपकी कोई भी भाषा">Any language you speak</h3><p data-hi="अंग्रेज़ी, हिन्दी, हिंग्लिश, पंजाबी, बांग्ला, मराठी, गुजराती, तमिल, तेलुगु, कन्नड़, मलयालम, उर्दू या किसी अन्य भाषा में, अपनी लिपि में रिकॉर्ड करें।">Record in English, Hindi, Hinglish, Punjabi, Bengali, Marathi, Gujarati, Tamil, Telugu, Kannada, Malayalam, Urdu or another language, in the script you use.</p></div>
+      <div class="card"><h3 data-hi="ट्रांसक्रिप्ट आप लिखते हैं">You write the transcript</h3><p data-hi="आपसे क्या बोलने को कहा गया और आपने असल में क्या कहा, दोनों अलग-अलग रखे जाते हैं। आपका ट्रांसक्रिप्ट ही सही आधार है।">What you were asked to say and what you actually said are kept separately. Your transcript is the ground truth.</p></div>
+      <div class="card"><h3 data-hi="ईमानदार रिवॉर्ड">Rewards, honestly</h3><p data-hi="हर स्वीकृत रिकॉर्डिंग पर 10 पॉइंट मिलते हैं, और हर 50 पॉइंट पर एक रिवॉर्ड कोड बनता है। रिडेम्पशन भविष्य की पार्टनर साझेदारी पर निर्भर है।">Each accepted recording earns 10 points, and every 50 points generates a reward code. Redemption depends on future partner integration.</p></div>
     </div>
     <div class="notice notice--info" style="margin-bottom:96px"><svg width="20" height="20" aria-hidden="true"><use href="#i-info"/></svg>
-      <p>You need an account to contribute, and you must be 18 or older. Recordings are stored privately and never published. Automatic transcription and screening are currently available in English only.</p></div>
+      <p data-hi="योगदान देने के लिए आपका खाता होना और आपकी उम्र 18 वर्ष या उससे अधिक होना ज़रूरी है। रिकॉर्डिंग निजी रूप से रखी जाती हैं और कभी प्रकाशित नहीं की जातीं। स्वचालित ट्रांसक्रिप्शन और स्क्रीनिंग अभी केवल अंग्रेज़ी में उपलब्ध हैं।">You need an account to contribute, and you must be 18 or older. Recordings are stored privately and never published. Automatic transcription and screening are currently available in English only.</p></div>
   </div>
 </section>
 
@@ -456,54 +460,55 @@
 <!-- ================= VOICE LAB ================= -->
 <section class="page" data-page="app/voice-lab" data-title="Voice Lab | VAANI" tabindex="-1" hidden>
   <div class="wrap">
-    <div class="ws-head"><div><p class="eyebrow">VAANI Voice Lab</p><h1>Every voice adds a new perspective</h1>
-      <p class="muted">Help us build speech technology that understands more people. Each recording earns 10 points.</p></div></div>
+    <div class="ws-head"><div><div class="lang-switch"><label for="vlUiLang">Page language / भाषा</label><select id="vlUiLang"><option value="en">English</option><option value="hi" lang="hi">हिन्दी</option></select></div>
+      <p class="eyebrow">VAANI Voice Lab</p><h1 data-hi='हर आवाज़ एक नया नज़रिया जोड़ती है'>Every voice adds a new perspective</h1>
+      <p class="muted" data-hi='ऐसी वाक् तकनीक बनाने में हमारी मदद करें जो ज़्यादा लोगों को समझे। हर रिकॉर्डिंग पर 10 पॉइंट मिलते हैं।'>Help us build speech technology that understands more people. Each recording earns 10 points.</p></div></div>
     <div class="notice notice--info" id="vlGuest" hidden style="margin-bottom:24px"><svg width="20" height="20" aria-hidden="true"><use href="#i-info"/></svg>
-      <p>You can try the recorder now. To submit, <a href="#/login">log in</a> or <a href="#/register">create an account</a>.</p></div>
+      <p data-hi='आप अभी रिकॉर्डर आज़मा सकते हैं। जमा करने के लिए <a href="#/login">लॉग इन करें</a> या <a href="#/register">खाता बनाएँ</a>।'>You can try the recorder now. To submit, <a href="#/login">log in</a> or <a href="#/register">create an account</a>.</p></div>
     <div class="ws">
       <div class="ws__side">
         <div class="card">
-          <h3>1. Language and prompt</h3>
-          <div class="field"><label for="vlLang">Language</label><select id="vlLang"></select></div>
-          <div class="field"><label for="vlScript">Script</label><select id="vlScript"></select></div>
+          <h3 data-hi='1. भाषा और वाक्य'>1. Language and prompt</h3>
+          <div class="field"><label for="vlLang" data-hi='भाषा'>Language</label><select id="vlLang"></select></div>
+          <div class="field"><label for="vlScript" data-hi='लिपि'>Script</label><select id="vlScript"></select></div>
           <div class="field"><label for="vlDialect" id="vlDialectLabel">Regional dialect (optional)</label><input type="text" id="vlDialect" maxlength="60" placeholder="e.g. Malwai, Bhojpuri-influenced"></div>
-          <div class="field"><label for="vlCat">Recording category</label><select id="vlCat"></select></div>
+          <div class="field"><label for="vlCat" data-hi='रिकॉर्डिंग श्रेणी'>Recording category</label><select id="vlCat"></select></div>
           <div class="btn-row" id="vlCaps"></div>
         </div>
         <div class="card">
-          <h3>2. About you</h3>
-          <p class="small muted">Saved with each recording so researchers can study how speech varies. Kept private.</p>
-          <div class="field"><label for="vlEmail">Email (optional)</label><input type="email" id="vlEmail" autocomplete="email" maxlength="254" placeholder="you@example.com"></div>
-          <div class="field"><label for="vlGender">Gender</label><select id="vlGender" required>
-            <option value="">Choose…</option><option value="female">Female</option><option value="male">Male</option>
-            <option value="non_binary">Non-binary</option><option value="self_describe">Another gender</option><option value="prefer_not">Prefer not to say</option></select></div>
-          <div class="field"><label for="vlAge">Age group</label><select id="vlAge" required>
-            <option value="">Choose…</option><option>18-24</option><option>25-34</option><option>35-44</option><option>45-54</option><option>55-64</option><option>65+</option></select></div>
-          <div class="field"><label for="vlSeverity">Speech difficulty severity (optional)</label><select id="vlSeverity" aria-describedby="vlSevHint">
-            <option value="">Prefer not to say</option><option value="none">No speech difficulty</option><option value="mild">Mild</option>
-            <option value="moderate">Moderate</option><option value="severe">Severe</option><option value="varies">It varies</option><option value="unsure">Unsure</option></select>
-            <span class="hint" id="vlSevHint">Your own description, or what a clinician told you. Not used to judge your recording.</span></div>
+          <h3 data-hi='2. आपके बारे में'>2. About you</h3>
+          <p class="small muted" data-hi='हर रिकॉर्डिंग के साथ सहेजा जाता है ताकि शोधकर्ता समझ सकें कि बोली कैसे बदलती है। निजी रखा जाता है।'>Saved with each recording so researchers can study how speech varies. Kept private.</p>
+          <div class="field"><label for="vlEmail" data-hi='ईमेल (वैकल्पिक)'>Email (optional)</label><input type="email" id="vlEmail" autocomplete="email" maxlength="254" placeholder="you@example.com"></div>
+          <div class="field"><label for="vlGender" data-hi='लिंग'>Gender</label><select id="vlGender" required>
+            <option value="" data-hi='चुनें…'>Choose…</option><option value="female" data-hi='महिला'>Female</option><option value="male" data-hi='पुरुष'>Male</option>
+            <option value="non_binary" data-hi='नॉन-बाइनरी'>Non-binary</option><option value="self_describe" data-hi='अन्य लिंग'>Another gender</option><option value="prefer_not" data-hi='नहीं बताना चाहते'>Prefer not to say</option></select></div>
+          <div class="field"><label for="vlAge" data-hi='आयु वर्ग'>Age group</label><select id="vlAge" required>
+            <option value="" data-hi='चुनें…'>Choose…</option><option>18-24</option><option>25-34</option><option>35-44</option><option>45-54</option><option>55-64</option><option>65+</option></select></div>
+          <div class="field"><label for="vlSeverity" data-hi='बोलने में कठिनाई की गंभीरता (वैकल्पिक)'>Speech difficulty severity (optional)</label><select id="vlSeverity" aria-describedby="vlSevHint">
+            <option value="" data-hi='नहीं बताना चाहते'>Prefer not to say</option><option value="none" data-hi='बोलने में कोई कठिनाई नहीं'>No speech difficulty</option><option value="mild" data-hi='हल्की'>Mild</option>
+            <option value="moderate" data-hi='मध्यम'>Moderate</option><option value="severe" data-hi='गंभीर'>Severe</option><option value="varies" data-hi='बदलती रहती है'>It varies</option><option value="unsure" data-hi='पक्का नहीं'>Unsure</option></select>
+            <span class="hint" id="vlSevHint" data-hi='आपका अपना आकलन, या जो डॉक्टर ने बताया हो। इसका उपयोग आपकी रिकॉर्डिंग को आँकने के लिए नहीं होता।'>Your own description, or what a clinician told you. Not used to judge your recording.</span></div>
         </div>
       </div>
       <div class="card" id="vlCard">
         <div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap">
           <p class="eyebrow" style="color:var(--muted)" id="vlPromptLabel">Read this aloud</p>
-          <button class="btn btn--ghost" type="button" id="vlNewPrompt">Different prompt</button></div>
+          <button class="btn btn--ghost" type="button" id="vlNewPrompt" data-hi='दूसरा वाक्य'>Different prompt</button></div>
         <p class="prompt" id="vlPrompt" lang="en"></p>
         <div id="vlPanel"></div>
-        <div class="field"><label for="vlText">What you actually said</label>
+        <div class="field"><label for="vlText" data-hi='आपने असल में क्या कहा'>What you actually said</label>
           <textarea id="vlText" rows="3" maxlength="500" aria-describedby="vlTextHint"></textarea>
-          <span class="hint" id="vlTextHint">Type exactly what you said, even if it differs from the prompt.</span>
-          <div class="btn-row"><button class="btn btn--ghost" type="button" id="vlSame">Same as prompt</button>
-            <button class="btn btn--ghost" type="button" id="vlAuto" hidden>Suggest transcript (experimental)</button></div>
+          <span class="hint" id="vlTextHint" data-hi='आपने जो बोला, ठीक वैसा ही लिखें, भले ही वह वाक्य से अलग हो।'>Type exactly what you said, even if it differs from the prompt.</span>
+          <div class="btn-row"><button class="btn btn--ghost" type="button" id="vlSame" data-hi='वाक्य जैसा ही'>Same as prompt</button>
+            <button class="btn btn--ghost" type="button" id="vlAuto" hidden data-hi='ट्रांसक्रिप्ट सुझाएँ (प्रायोगिक)'>Suggest transcript (experimental)</button></div>
         </div>
         <fieldset class="field" style="border:0;padding:0;margin:0;display:grid;gap:10px">
-          <legend>Consent for this recording</legend>
-          <label class="check"><input type="checkbox" id="vlConsent"><span>Store this recording privately and use it for speech research. <small>Required to contribute.</small></span></label>
-          <label class="check"><input type="checkbox" id="vlTrain"><span>Also allow it to be used to train AI speech models. <small>Optional. Model training may not be reversible later.</small></span></label>
+          <legend data-hi='इस रिकॉर्डिंग के लिए सहमति'>Consent for this recording</legend>
+          <label class="check"><input type="checkbox" id="vlConsent"><span data-hi='इस रिकॉर्डिंग को निजी रूप से रखें और वाक् शोध के लिए उपयोग करें। <small>योगदान के लिए ज़रूरी।</small>'>Store this recording privately and use it for speech research. <small>Required to contribute.</small></span></label>
+          <label class="check"><input type="checkbox" id="vlTrain"><span data-hi='इसे AI वाक् मॉडल ट्रेन करने के लिए भी उपयोग करने दें। <small>वैकल्पिक। मॉडल ट्रेनिंग को बाद में शायद वापस न लिया जा सके।</small>'>Also allow it to be used to train AI speech models. <small>Optional. Model training may not be reversible later.</small></span></label>
         </fieldset>
         <div class="msg" id="vlMsg" role="status"></div>
-        <button class="btn btn--primary" type="button" id="vlSubmit" disabled>Submit recording</button>
+        <button class="btn btn--primary" type="button" id="vlSubmit" disabled data-hi='रिकॉर्डिंग जमा करें'>Submit recording</button>
       </div>
     </div>
   </div>

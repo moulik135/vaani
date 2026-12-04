@@ -428,6 +428,8 @@ nextWord();
 
 // ---------------------------------------------------------------- voice lab
 let vl = { prompts: [], open: false, i: 0, blob: null, auto: null };
+const HI = { 'Language name (required)': 'भाषा का नाम (ज़रूरी)', 'Regional dialect (optional)': 'क्षेत्रीय बोली (वैकल्पिक)', 'Your prompt': 'आपका वाक्य', 'Read this aloud': 'इसे ज़ोर से पढ़ें' };
+const setText = (el, en) => { el.dataset.en = en; el.dataset.hi = HI[en]; el.textContent = el.closest('[lang="hi"]') ? HI[en] : en; };
 const vlLang = $('#vlLang'), vlScript = $('#vlScript'), vlCat = $('#vlCat'), vlText = $('#vlText'), vlMsg = $('#vlMsg');
 const vlRec = recorder($('#vlPanel'), {
   onRecorded: b => { vl.blob = b; vl.auto = null; vlUpdate(); },
@@ -441,7 +443,7 @@ function vlUpdate() {
 function vlLangChanged() {
   const l = langOf(vlLang.value);
   vlScript.innerHTML = l.scripts.map(s => `<option value="${s.code}">${esc(s.name)}</option>`).join('');
-  $('#vlDialectLabel').textContent = l.code === 'und' ? 'Language name (required)' : 'Regional dialect (optional)';
+  setText($('#vlDialectLabel'), l.code === 'und' ? 'Language name (required)' : 'Regional dialect (optional)');
   const cap = (on, yes, no) => `<span class="pill ${on ? (on === 'exp' ? 'pill--exp' : 'pill--ok') : 'pill--off'}">${on ? yes : no}</span>`;
   $('#vlCaps').innerHTML = cap(true, 'Collection', '') + cap(true, 'Manual transcript', '') +
     cap(l.automatic_transcription_enabled && 'exp', 'Auto transcript: experimental', 'Auto transcript: not available') +
@@ -459,7 +461,7 @@ async function vlPrompts() {
   p.classList.toggle('deva', deva && !vl.open); p.classList.toggle('is-open', vl.open);
   p.lang = vl.open ? 'en' : (base || '');
   vlText.classList.toggle('deva', deva); vlText.lang = base || '';
-  $('#vlPromptLabel').textContent = vl.open ? 'Your prompt' : 'Read this aloud';
+  setText($('#vlPromptLabel'), vl.open ? 'Your prompt' : 'Read this aloud');
   $('#vlSame').hidden = vl.open; $('#vlNewPrompt').hidden = vl.prompts.length < 2;
   p.textContent = vl.prompts[vl.i];
 }
@@ -503,6 +505,32 @@ $('#vlSubmit').onclick = async () => {
   } catch (e) { show(vlMsg, esc(e.message), 'err'); if (e.status === 401) setMe(null); }
   vlUpdate();
 };
+
+// ---------------------------------------------------------------- theme
+// The head script already applied the saved or system theme; this only syncs the button and saves explicit choices.
+const themeBtn = $('#themeToggle');
+function applyTheme(t) {
+  const light = t === 'light';
+  document.documentElement.dataset.theme = t;
+  themeBtn.textContent = light ? '☾' : '☀';
+  themeBtn.setAttribute('aria-label', light ? 'Switch to dark mode' : 'Switch to light mode');
+  document.querySelector('meta[name="theme-color"]').content = light ? '#F7F5EF' : '#0B1220';
+}
+applyTheme(document.documentElement.dataset.theme || 'dark');
+themeBtn.onclick = () => { const t = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light'; applyTheme(t); store.set('theme', t); };
+
+// ---------------------------------------------------------------- page language (Contribute, Voice Lab)
+// shortcut: Hindi strings live in data-hi attributes (our own markup, so innerHTML is safe); move to a translation table if many more pages get Hindi.
+const uiPages = [...document.querySelectorAll('.lang-switch select')].map(sel => sel.closest('.page'));
+function setUiLang(l) {
+  uiPages.forEach(page => {
+    page.querySelectorAll('[data-hi]').forEach(el => { el.dataset.en ??= el.innerHTML; el.innerHTML = l === 'hi' ? el.dataset.hi : el.dataset.en; });
+    page.lang = l; page.querySelector('.lang-switch select').value = l;
+  });
+  loadDeva(l === 'hi');
+}
+uiPages.forEach(page => page.querySelector('.lang-switch select').onchange = e => { setUiLang(e.target.value); store.set('ui_lang', e.target.value); });
+if (store.get('ui_lang') === 'hi') setUiLang('hi');
 
 // ---------------------------------------------------------------- boot
 (async () => {
