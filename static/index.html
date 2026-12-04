@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>VAANI | Every voice deserves to be heard</title>
+<meta name="description" content="VAANI brings speech technology, accessible communication tools and community-powered research together to help make every voice heard.">
+<meta property="og:title" content="VAANI | Every voice deserves to be heard">
+<meta property="og:description" content="Speech recognition, practice and voice contribution for people with dysarthria. An evolving research platform.">
+<meta name="theme-color" content="#0B1220">
+<link rel="icon" href="/static/brand/vaani-favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/vaani.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- inline icon set, referenced with <use> -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-wave" viewBox="0 0 24 24"><path d="M3 12h2M7 8v8M11 5v14M15 9v6M19 7v10M21 12h0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-practice" viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M5.5 11a6.5 6.5 0 0013 0M12 17.5V21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+  <symbol id="i-research" viewBox="0 0 24 24"><path d="M4 20h16M7 16V10M12 16V5M17 16v-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+  <symbol id="i-info" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8.2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 9v5M10 6.2v.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 12 8"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+</svg>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="nav__logo" href="#/" aria-label="VAANI home"><img src="/static/brand/vaani-symbol.svg" alt="" width="34" height="34"><span class="wordmark">VAANI</span></a>
+    <button class="nav__toggle" id="navToggle" aria-expanded="false" aria-controls="navPanel" aria-label="Open menu">
+      <svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true"><path d="M1 1h18M1 7h18M1 13h18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+    <div class="nav__panel" id="navPanel">
+      <ul class="nav__links">
+        <li class="dropdown">
+          <button class="nav__menu-btn" id="productBtn" aria-expanded="false" aria-controls="productMenu">Product <svg width="12" height="8" aria-hidden="true"><use href="#i-chev"/></svg></button>
+          <ul class="dropdown__menu" id="productMenu" hidden>
+            <li><a href="#/app/recognize">Speech Recognition<span>Speak and see your words as text</span></a></li>
+            <li><a href="#/app/insights">Speech Insights<span>Experimental speech screening</span></a></li>
+            <li><a href="#/app/practice">Practice Studio<span>Gentle, self-paced speech practice</span></a></li>
+            <li><a href="#/app/voice-lab">Voice Lab<span>Contribute recordings in your language</span></a></li>
+          </ul>
+        </li>
+        <li><a href="#/how-it-works">How It Works</a></li>
+        <li><a href="#/research">Research</a></li>
+        <li><a href="#/contribute">Contribute</a></li>
+        <li><a href="#/about">About</a></li>
+      </ul>
+      <div class="nav__actions" id="navGuest">
+        <a class="btn btn--secondary" href="#/login">Login</a>
+        <a class="btn btn--primary" href="#/register">Get Started</a>
+      </div>
+      <div class="nav__actions" id="navUser" hidden>
+        <a class="btn btn--secondary" href="#/app/dashboard">Dashboard</a>
+        <button class="btn btn--ghost" type="button" data-logout>Log out</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="ws-nav" id="wsNav" aria-label="Workspace" hidden>
+  <div class="wrap"><ul>
+    <li><a href="#/app/dashboard">Dashboard</a></li>
+    <li><a href="#/app/recognize">Speech Recognition</a></li>
+    <li><a href="#/app/insights">Speech Insights</a></li>
+    <li><a href="#/app/practice">Practice Studio</a></li>
+    <li><a href="#/app/voice-lab">Voice Lab</a></li>
+  </ul></div>
+</nav>
+
+<main id="main">
+
+<!-- ================= HOME ================= -->
+<section class="page" data-page="" data-title="VAANI | Every voice deserves to be heard" tabindex="-1">
+  <div class="hero">
+    <canvas class="hero__wave" id="heroWave" aria-hidden="true"></canvas>
+    <div class="wrap"><div class="hero__inner">
+      <p class="hero__tag">EVERY VOICE DESERVES TO BE HEARD.</p>
+      <h1>Your Voice Matters. <span>We're Here to Listen.</span></h1>
+      <p class="lead">VAANI brings speech technology, accessible communication tools and community-powered research together to help make every voice heard.</p>
+      <div class="btn-row btn-row--stack">
+        <a class="btn btn--primary" href="#/how-it-works">Explore VAANI</a>
+        <a class="btn btn--secondary" href="#/contribute">Contribute Your Voice</a>
+      </div>
+    </div></div>
+  </div>
+
+  <div class="section section--alt"><div class="wrap split">
+    <div class="section__head" style="margin:0">
+      <p class="eyebrow">The challenge</p>
+      <h2>Clear thoughts. Speech that is not always understood.</h2>
+    </div>
+    <div class="prose">
+      <p>Dysarthria affects the muscles used for speaking. It can follow a stroke, a brain injury, cerebral palsy, Parkinson's disease and other conditions. A person may know exactly what they want to say, yet their speech can be slower, softer or less precise.</p>
+      <p>Other people sometimes struggle to follow, and most speech-recognition systems were trained on typical voices. They often fail the people who could benefit from them most. VAANI exists to close that gap.</p>
+    </div>
+  </div></div>
+
+  <div class="section"><div class="wrap">
+    <div class="section__head"><p class="eyebrow">What VAANI offers</p><h2>Four tools, one platform</h2></div>
+    <div class="grid grid--4">
+      <a class="card" href="#/app/recognize"><span class="card__icon" style="color:var(--teal)"><svg width="22" height="22" aria-hidden="true"><use href="#i-wave"/></svg></span>
+        <h3>Speech Recognition</h3><p>Speak and see your words as text, with a transcript you can correct and copy.</p><span class="card__link">Open workspace →</span></a>
+      <a class="card" href="#/app/practice"><span class="card__icon" style="color:var(--saffron)"><svg width="22" height="22" aria-hidden="true"><use href="#i-practice"/></svg></span>
+        <h3>Speech Practice</h3><p>Self-paced word and sentence practice with gentle feedback, stars and streaks.</p><span class="card__link">Start practising →</span></a>
+      <a class="card" href="#/contribute"><span class="card__icon" style="color:var(--lavender)"><svg width="22" height="22" aria-hidden="true"><use href="#i-mic"/></svg></span>
+        <h3>Voice Contribution</h3><p>Donate recordings in English, Hindi and other Indian languages, and earn reward points.</p><span class="card__link">Learn more →</span></a>
+      <a class="card" href="#/research"><span class="card__icon" style="color:var(--ink)"><svg width="22" height="22" aria-hidden="true"><use href="#i-research"/></svg></span>
+        <h3>Research Platform</h3><p>Consented recordings help build speech technology that understands more people.</p><span class="card__link">See our research →</span></a>
+    </div>
+  </div></div>
+
+  <div class="section section--alt"><div class="wrap">
+    <div class="section__head"><p class="eyebrow">How it works</p><h2>From your voice to better technology</h2></div>
+    <ol class="grid grid--4 steps" style="list-style:none">
+      <li class="card step"><h3>Create an account</h3><p>Choose a username and password. Use the speech tools with or without an account.</p></li>
+      <li class="card step"><h3>Choose your language</h3><p>Pick a language and script. VAANI shows exactly which features work for it.</p></li>
+      <li class="card step"><h3>Record and check</h3><p>Record, play it back, retake if you like, and type what you actually said.</p></li>
+      <li class="card step"><h3>Help research</h3><p>With your consent, recordings help researchers improve recognition for atypical speech.</p></li>
+    </ol>
+  </div></div>
+
+  <div class="section"><div class="wrap split">
+    <div class="grid" style="gap:16px">
+      <p class="eyebrow">Community contribution</p>
+      <h2>Your recordings teach technology to listen</h2>
+      <p class="lead">Speech recognition learns from examples, and very few examples of dysarthric speech exist, fewer still in Indian languages. Every recording you choose to share, paired with what you really said, gives researchers material they cannot get anywhere else.</p>
+      <div class="btn-row"><a class="btn btn--primary" href="#/app/voice-lab">Open the Voice Lab</a></div>
+    </div>
+    <dl class="facts">
+      <div><dt>Points per recording</dt><dd>10</dd></div>
+      <div><dt>Points for a reward code</dt><dd>50</dd></div>
+      <div><dt>Languages you can record in</dt><dd id="homeLangCount">13</dd></div>
+      <div><dt>Consent</dt><dd>Your choice, per recording</dd></div>
+    </dl>
+  </div></div>
+
+  <div class="section section--alt"><div class="wrap split">
+    <div class="section__head" style="margin:0"><p class="eyebrow">Research and responsibility</p><h2>Honest about what our AI can do</h2></div>
+    <div class="prose">
+      <p>VAANI is an evolving research platform. Its speech-recognition and screening models are <strong>experimental</strong>. They work only in English today, make frequent mistakes on severe dysarthria, and are not a medical diagnosis.</p>
+      <p>We publish our evaluation results and switch features on for other languages only after they have been tested for those languages.</p>
+      <p><a href="#/research">Read the evaluation results →</a></p>
+    </div>
+  </div></div>
+
+  <div class="section"><div class="wrap cta-band">
+    <h2>Help Us Build a World That Understands Every Voice.</h2>
+    <p class="lead">It takes a few minutes to record your first phrase.</p>
+    <div class="btn-row btn-row--stack"><a class="btn btn--primary" href="#/register">Get Started</a><a class="btn btn--secondary" href="#/app/recognize">Try Speech Recognition</a></div>
+  </div></div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section class="page" data-page="about" data-title="About VAANI" tabindex="-1" hidden>
+  <div class="wrap">
+    <div class="page-head"><p class="eyebrow">About VAANI</p><h1>Technology that listens rather than judges</h1>
+      <p class="lead">वाणी (vaani) means voice, or speech. We believe the way someone speaks should never limit whether they are understood.</p></div>
+    <div class="grid grid--2" style="padding-bottom:96px">
+      <div class="prose">
+        <h2>Why we exist</h2>
+        <p>Millions of people live with speech that others find hard to understand. Voice assistants, captioning and dictation increasingly shape daily life, yet they are built on typical voices and often fail people with dysarthria.</p>
+        <p>VAANI began as SpeechBridge, a research prototype for dysarthric speech recognition and screening. It is growing into a platform where people can use speech tools, practise, and contribute their voices so the next generation of technology understands them better.</p>
+      </div>
+      <div class="prose">
+        <h2>What we stand for</h2>
+        <ul>
+          <li><strong>Dignity.</strong> Atypical speech is a difference, not a failure. Our feedback never shames.</li>
+          <li><strong>Consent.</strong> You decide whether and how your recordings are used.</li>
+          <li><strong>Honesty.</strong> We say what our models cannot do, and we publish how well they actually perform.</li>
+          <li><strong>Inclusion.</strong> India speaks many languages, and so should speech technology.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= HOW IT WORKS ================= -->
+<section class="page" data-page="how-it-works" data-title="How VAANI works" tabindex="-1" hidden>
+  <div class="wrap">
+    <div class="page-head"><p class="eyebrow">How it works</p><h1>What happens when you use VAANI</h1>
+      <p class="lead">Each tool works on its own. Here is what each one does with your voice.</p></div>
+    <div class="grid grid--2" style="padding-bottom:96px">
+      <div class="card"><h3>Speech Recognition</h3><p>You record, and the audio is sent to the VAANI server. The Whisper model transcribes it there, with no third-party speech service. You can edit and copy the result. It is available in English only, as an experimental feature.</p><a class="card__link" href="#/app/recognize">Open →</a></div>
+      <div class="card"><h3>Speech Insights</h3><p>You read three sentences aloud. A model trained on research recordings looks for speech characteristics associated with dysarthria. This is experimental, not a diagnosis, and it misses many cases.</p><a class="card__link" href="#/app/insights">Open →</a></div>
+      <div class="card"><h3>Practice Studio</h3><p>You say a word or sentence, and speech recognition checks whether it heard the target. You choose your level. When recognition fails, it is the model's limit, never a mark against you.</p><a class="card__link" href="#/app/practice">Open →</a></div>
+      <div class="card"><h3>Voice Lab</h3><p>You choose a language, script and prompt, record, review the recording, and type what you actually said. With your consent, the recording is stored privately on the server for research. Each recording earns 10 points.</p><a class="card__link" href="#/app/voice-lab">Open →</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTRIBUTE (public) ================= -->
+<section class="page" data-page="contribute" data-title="Contribute your voice | VAANI" tabindex="-1" hidden>
+  <div class="wrap">
+    <div class="page-head"><p class="eyebrow">VAANI Voice Lab</p><h1>Every voice adds a new perspective</h1>
+      <p class="lead">Help us build speech technology that understands more people. Record short prompts in your language, tell us what you said, and earn reward points.</p>
+      <div class="btn-row btn-row--stack"><a class="btn btn--primary" href="#/app/voice-lab">Start recording</a><a class="btn btn--secondary" href="#/privacy">How your data is used</a></div></div>
+    <div class="grid grid--3" style="padding-bottom:40px">
+      <div class="card"><h3>Any language you speak</h3><p>Record in English, Hindi, Hinglish, Punjabi, Bengali, Marathi, Gujarati, Tamil, Telugu, Kannada, Malayalam, Urdu or another language, in the script you use.</p></div>
+      <div class="card"><h3>You write the transcript</h3><p>What you were asked to say and what you actually said are kept separately. Your transcript is the ground truth.</p></div>
+      <div class="card"><h3>Rewards, honestly</h3><p>Each accepted recording earns 10 points, and every 50 points generates a reward code. Redemption depends on future partner integration.</p></div>
+    </div>
+    <div class="notice notice--info" style="margin-bottom:96px"><svg width="20" height="20" aria-hidden="true"><use href="#i-info"/></svg>
+      <p>You need an account to contribute, and you must be 18 or older. Recordings are stored privately and never published. Automatic transcription and screening are currently available in English only.</p></div>
+  </div>
+</section>
+
+<!-- ================= RESEARCH ================= -->
+<section class="page" data-page="research" data-title="Research & impact | VAANI" tabindex="-1" hidden>
+  <div class="wrap">
+    <div class="page-head"><p class="eyebrow">Research &amp; impact</p><h1>Where our models stand today</h1>
+      <p class="lead">These are the measured results of the current experimental models. We publish them so you can judge the outputs for yourself.</p></div>
+    <div class="grid grid--2" style="padding-bottom:40px">
+      <div class="grid" style="gap:12px">
+        <h2 style="font-size:22px">Dysarthria screening (English)</h2>
+        <dl class="facts">
+          <div><dt>Detection, per clip</dt><dd>78%</dd></div>
+          <div><dt>Detection, per speaker</dt><dd>80%</dd></div>
+          <div><dt>Severity grading (3 levels)</dt><dd>82%</dd></div>
+          <div><dt>End-to-end, 4 classes</dt><dd>75%</dd></div>
+        </dl>
+        <p class="small muted">Leave-one-speaker-out evaluation on TORGO and UA-Speech. At the 80% decision threshold used in VAANI, no healthy test speaker was flagged, but only about 28% of dysarthric speakers were, and no mild cases.</p>
+      </div>
+      <div class="grid" style="gap:12px">
+        <h2 style="font-size:22px">Speech recognition (English)</h2>
+        <dl class="facts">
+          <div><dt>Model</dt><dd>Whisper large-v3-turbo</dd></div>
+          <div><dt>Exact-word accuracy, UA-Speech isolated words</dt><dd>78%</dd></div>
+        </dl>
+        <p class="small muted">Accuracy is substantially lower for more severe speech. No other language has been evaluated, so automatic processing is switched off for them.</p>
+      </div>
+    </div>
+    <div class="prose" style="padding-bottom:96px">
+      <h2>What we are working towards</h2>
+      <ul>
+        <li>Speech recognition fine-tuned on consented dysarthric speech, evaluated per language and per severity group.</li>
+        <li>Language-specific and code-switching (Hinglish) recognition.</li>
+        <li>Screening that is validated against clinician assessments.</li>
+      </ul>
+      <p>We report a metric for a language or population only once there is enough evaluation data to support it.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PRIVACY ================= -->
+<section class="page" data-page="privacy" data-title="Privacy & consent | VAANI" tabindex="-1" hidden>
+  <div class="wrap">
+    <div class="page-head"><p class="eyebrow">Privacy &amp; consent</p><h1>Your voice, your choice</h1>
+      <p class="lead">A plain-English summary of what VAANI stores and why.</p></div>
+    <div class="notice" style="max-width:72ch;margin-bottom:32px"><svg width="20" height="20" aria-hidden="true"><use href="#i-info"/></svg>
+      <p>Draft pending legal review. This text must be reviewed against applicable law, including India's Digital Personal Data Protection Act and the rules in force, before public launch.</p></div>
+    <div class="prose" style="padding-bottom:96px">
+      <h2>What we store</h2>
+      <ul>
+        <li><strong>Account:</strong> your username and a salted hash of your password, never the password itself.</li>
+        <li><strong>Contributed recordings:</strong> a normalised 16 kHz mono copy, with the prompt, your transcript, language, script, category and the consent you gave.</li>
+        <li><strong>About you, per recording:</strong> gender, age group and, if you choose, an email address and how you describe your speech difficulty.</li>
+        <li><strong>Points and reward codes</strong> earned from contributions.</li>
+      </ul>
+      <h2>What we do not store</h2>
+      <ul>
+        <li>Audio sent to Speech Recognition, Speech Insights or Practice Studio is processed and discarded, not saved.</li>
+        <li>We do not ask for medical records.</li>
+      </ul>
+      <h2>Consent, per recording</h2>
+      <p>Each Voice Lab recording asks for separate choices. Storing the recording and using it for research is required to contribute. Using it to train AI models is optional. Your choice is saved with each recording.</p>
+      <h2>Who can access recordings</h2>
+      <p>Recordings are kept in private server storage. They are not served by any public web address.</p>
+      <h2>Withdrawal and deletion</h2>
+      <p>You can ask for your recordings to be excluded from future use or deleted. Model parameters already trained on a recording may not be technically reversible. Self-service export and deletion are not yet built: until they are, these requests are handled manually through the contact channel.</p>
+      <h2>Age</h2>
+      <p>Contributors must be 18 or older until guardian-consent safeguards are in place.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="page" data-page="contact" data-title="Contact | VAANI" tabindex="-1" hidden>
+  <div class="wrap">
+    <div class="page-head"><p class="eyebrow">Contact</p><h1>Get in touch</h1>
+      <p class="lead">For research collaboration, data requests or accessibility feedback.</p></div>
+    <div class="grid grid--2" style="padding-bottom:96px">
+      <div class="card"><h3>Data and privacy requests</h3><p>To export, correct or delete your recordings, or to withdraw consent, contact the VAANI team through the channel listed below.</p></div>
+      <div class="card"><h3>Contact channel</h3><p>A public contact address has not been published yet. It will appear here before launch.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= LOGIN ================= -->
+<section class="page" data-page="login" data-title="Log in | VAANI" tabindex="-1" hidden>
+  <div class="wrap"><div class="auth">
+    <div class="grid" style="gap:10px;text-align:center"><h1 style="font-size:36px">Welcome back</h1><p class="muted">Log in to contribute and see your rewards.</p></div>
+    <form class="card form" id="loginForm" novalidate>
+      <div class="field"><label for="lUser">Username</label><input type="text" id="lUser" name="user" autocomplete="username" spellcheck="false" required></div>
+      <div class="field"><label for="lPass">Password</label><input type="password" id="lPass" name="password" autocomplete="current-password" required></div>
+      <div class="msg" role="alert" id="loginMsg"></div>
+      <button class="btn btn--primary" type="submit">Log in</button>
+      <p class="small muted">Forgot your password? Email-based reset is not set up yet, so please use the contact channel.</p>
+    </form>
+    <p class="muted" style="text-align:center">New to VAANI? <a href="#/register">Create an account</a></p>
+  </div></div>
+</section>
+
+<!-- ================= REGISTER ================= -->
+<section class="page" data-page="register" data-title="Create an account | VAANI" tabindex="-1" hidden>
+  <div class="wrap"><div class="auth">
+    <div class="grid" style="gap:10px;text-align:center"><h1 style="font-size:36px">Create your account</h1><p class="muted">Contribute recordings, earn points and track your progress.</p></div>
+    <form class="card form" id="registerForm" novalidate>
+      <div class="field"><label for="rUser">Username</label><input type="text" id="rUser" autocomplete="username" spellcheck="false" required aria-describedby="rUserHint"><span class="hint" id="rUserHint">3–32 letters, numbers or underscores.</span></div>
+      <div class="field"><label for="rPass">Password</label><input type="password" id="rPass" autocomplete="new-password" required aria-describedby="rPassHint"><span class="hint" id="rPassHint">At least 8 characters.</span></div>
+      <div class="field"><label for="rPass2">Confirm password</label><input type="password" id="rPass2" autocomplete="new-password" required></div>
+      <label class="check"><input type="checkbox" id="rAdult" required><span>I am 18 years or older.</span></label>
+      <label class="check"><input type="checkbox" id="rPrivacy" required><span>I have read the <a href="#/privacy">privacy and consent summary</a>.</span></label>
+      <div class="msg" role="alert" id="registerMsg"></div>
+      <button class="btn btn--primary" type="submit">Create account</button>
+    </form>
+    <p class="muted" style="text-align:center">Already have an account? <a href="#/login">Log in</a></p>
+  </div></div>
+</section>
+
+<!-- ================= DASHBOARD ================= -->
+<section class="page" data-page="app/dashboard" data-title="Dashboard | VAANI" data-auth tabindex="-1" hidden>
+  <div class="wrap">
+    <div class="ws-head"><div><p class="eyebrow">Your workspace</p><h1>Welcome, <span id="dName"></span></h1><p class="muted">Signed in as <b id="dId" style="color:var(--ink)"></b></p></div>
+      <a class="btn btn--primary" href="#/app/voice-lab">Record a contribution</a></div>
+    <div class="grid" style="gap:24px;padding-bottom:96px">
+      <div class="stats stats--4">
+        <div class="stat"><b id="dClips">0</b><span>Recordings contributed</span></div>
+        <div class="stat"><b id="dPoints">0</b><span>Points earned</span></div>
+        <div class="stat"><b id="dCoupons">0</b><span>Reward codes</span></div>
+        <div class="stat"><b id="dLangs">0</b><span>Languages recorded</span></div>
+      </div>
+      <div class="grid grid--2">
+        <div class="card"><h3>Progress to next reward</h3><div class="progress" role="progressbar" aria-labelledby="dNextLabel" aria-valuemin="0" aria-valuemax="50" id="dBar"><i></i></div>
+          <p class="muted small" id="dNextLabel"></p></div>
+        <div class="card"><h3>Reward codes</h3><div id="dCouponList" class="grid" style="gap:8px"></div>
+          <p class="small muted">Your reward code has been generated. Redemption availability depends on future partner integration.</p></div>
+      </div>
+      <div class="card">
+        <h2 style="font-size:22px">My recordings</h2>
+        <div class="filters">
+          <div class="field"><label for="fLang">Language</label><select id="fLang"><option value="">All languages</option></select></div>
+          <div class="field"><label for="fCat">Category</label><select id="fCat"><option value="">All categories</option></select></div>
+        </div>
+        <div id="dRecs"></div>
+        <p class="small muted">To correct or delete a recording, contact the VAANI team (see <a href="#/privacy">Privacy &amp; consent</a>). Self-service requests are not built yet.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SPEECH RECOGNITION ================= -->
+<section class="page" data-page="app/recognize" data-title="Speech Recognition | VAANI" tabindex="-1" hidden>
+  <div class="wrap">
+    <div class="ws-head"><div><p class="eyebrow">Speech Recognition</p><h1>Speak, and see your words</h1>
+      <p class="muted">Record or upload speech and get an editable transcript. Audio is processed on the VAANI server and not stored.</p></div>
+      <span class="pill pill--exp" id="recModel">Experimental</span></div>
+    <div class="ws">
+      <div class="ws__side">
+        <div class="card">
+          <div class="field"><label for="recLang">Language</label><select id="recLang"></select></div>
+          <div id="recUnsupported" class="notice notice--info" hidden><svg width="20" height="20" aria-hidden="true"><use href="#i-info"/></svg>
+            <p>Automatic transcription is not available for this language yet. You can still <a href="#/app/voice-lab">record in the Voice Lab</a> and type your own transcript.</p></div>
+          <div id="recPanel"></div>
+          <div class="btn-row"><button class="btn btn--secondary" type="button" id="recUpload">Upload a WAV file</button><input type="file" id="recFile" accept=".wav,audio/wav" hidden></div>
+        </div>
+        <div class="notice"><svg width="20" height="20" aria-hidden="true"><use href="#i-info"/></svg>
+          <p id="recNotes">Experimental model.</p></div>
+      </div>
+      <div class="card">
+        <p class="eyebrow" style="color:var(--muted)">Transcript</p>
+        <div class="msg" id="recMsg" role="status"></div>
+        <p class="big-text is-empty" id="recText">Your words appear here.</p>
+        <div id="recEdit" hidden class="grid" style="gap:12px">
+          <div class="field"><label for="recEditBox">Edit transcript</label><textarea id="recEditBox" rows="3"></textarea></div>
+          <div class="btn-row"><button class="btn btn--secondary" type="button" id="recCopy">Copy</button><button class="btn btn--ghost" type="button" id="recRetry">Retry transcription</button></div>
+        </div>
+        <h3 style="font-size:16px;margin-top:12px" class="muted">Earlier in this session</h3>
+        <ol class="history" id="recHistory"></ol>
+        <p class="empty" id="recHistoryEmpty">Nothing yet.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SPEECH INSIGHTS ================= -->
+<section class="page" data-page="app/insights" data-title="Speech Insights | VAANI" tabindex="-1" hidden>
+  <div class="wrap">
+    <div class="ws-head"><div><p class="eyebrow">Speech Insights</p><h1>Experimental speech screening</h1>
+      <p class="muted">VAANI can analyse selected speech characteristics using experimental AI models. This is not a medical diagnosis and cannot replace assessment by a qualified professional.</p></div>
+      <span class="pill pill--exp">Experimental</span></div>
+    <div class="ws">
+      <div class="ws__side">
+        <div class="card">
+          <h3>1. Before you start</h3>
+          <label class="check"><input type="checkbox" id="insAgree"><span>I understand this is an experimental tool, not a diagnosis.<small>A result can be wrong in either direction. Recordings are analysed and then discarded.</small></span></label>
+          <div class="field"><label for="insLang">Language</label><select id="insLang"></select><span class="hint">Screening has only been evaluated in English.</span></div>
+        </div>
+        <div class="card">
+          <h3>2. Read each sentence aloud</h3>
+          <ol class="sentences" id="insSentences">
+            <li>The quick brown fox jumps over the lazy dog.</li>
+            <li>Please call Stella and ask her to bring these things with her.</li>
+            <li>I would like a glass of water, please.</li>
+          </ol>
+        </div>
+      </div>
+      <div class="card">
+        <p class="eyebrow" style="color:var(--muted)" id="insStep">Sentence 1 of 3</p>
+        <p class="prompt" id="insPrompt"></p>
+        <div id="insPanel"></div>
+        <div class="btn-row"><button class="btn btn--primary" type="button" id="insNext" disabled>Use this recording</button>
+          <button class="btn btn--secondary" type="button" id="insUpload">Upload 1–3 WAV files</button><input type="file" id="insFile" accept=".wav,audio/wav" multiple hidden></div>
+        <div class="msg" id="insMsg" role="status"></div>
+        <div class="result" id="insResult" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PRACTICE ================= -->
+<section class="page" data-page="app/practice" data-title="Practice Studio | VAANI" tabindex="-1" hidden>
+  <div class="wrap">
+    <div class="ws-head"><div><p class="eyebrow">VAANI Practice Studio</p><h1>Practise at your own pace</h1>
+      <p class="muted">Say the word or sentence on screen. Five matches in a row moves you up a level. This is practice, not a replacement for speech therapy.</p></div></div>
+    <div class="ws">
+      <div class="ws__side">
+        <div class="card">
+          <h3 id="pLevelLabel">Choose a comfortable level</h3>
+          <div class="seg" role="group" aria-labelledby="pLevelLabel" id="pLevels"></div>
+          <div class="stats">
+            <div class="stat"><b id="pStars">0</b><span>Stars</span></div>
+            <div class="stat"><b id="pStreak">0</b><span>Streak</span></div>
+            <div class="stat"><b id="pBest">0</b><span>Best streak</span></div>
+          </div>
+          <p class="small muted" id="pMilestone"></p>
+        </div>
+        <div class="notice notice--info"><svg width="20" height="20" aria-hidden="true"><use href="#i-info"/></svg>
+          <p>Matching uses experimental English speech recognition, which often misses atypical speech. A miss is the model's limit, not yours.</p></div>
+      </div>
+      <div class="card">
+        <p class="eyebrow" style="color:var(--muted)">Say this</p>
+        <p class="word" id="pWord" aria-live="polite"></p>
+        <div id="pPanel"></div>
+        <div class="msg" id="pMsg" role="status"></div>
+        <div class="btn-row"><button class="btn btn--secondary" type="button" id="pSkip">Next one</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= VOICE LAB ================= -->
+<section class="page" data-page="app/voice-lab" data-title="Voice Lab | VAANI" tabindex="-1" hidden>
+  <div class="wrap">
+    <div class="ws-head"><div><p class="eyebrow">VAANI Voice Lab</p><h1>Every voice adds a new perspective</h1>
+      <p class="muted">Help us build speech technology that understands more people. Each recording earns 10 points.</p></div></div>
+    <div class="notice notice--info" id="vlGuest" hidden style="margin-bottom:24px"><svg width="20" height="20" aria-hidden="true"><use href="#i-info"/></svg>
+      <p>You can try the recorder now. To submit, <a href="#/login">log in</a> or <a href="#/register">create an account</a>.</p></div>
+    <div class="ws">
+      <div class="ws__side">
+        <div class="card">
+          <h3>1. Language and prompt</h3>
+          <div class="field"><label for="vlLang">Language</label><select id="vlLang"></select></div>
+          <div class="field"><label for="vlScript">Script</label><select id="vlScript"></select></div>
+          <div class="field"><label for="vlDialect" id="vlDialectLabel">Regional dialect (optional)</label><input type="text" id="vlDialect" maxlength="60" placeholder="e.g. Malwai, Bhojpuri-influenced"></div>
+          <div class="field"><label for="vlCat">Recording category</label><select id="vlCat"></select></div>
+          <div class="btn-row" id="vlCaps"></div>
+        </div>
+        <div class="card">
+          <h3>2. About you</h3>
+          <p class="small muted">Saved with each recording so researchers can study how speech varies. Kept private.</p>
+          <div class="field"><label for="vlEmail">Email (optional)</label><input type="email" id="vlEmail" autocomplete="email" maxlength="254" placeholder="you@example.com"></div>
+          <div class="field"><label for="vlGender">Gender</label><select id="vlGender" required>
+            <option value="">Choose…</option><option value="female">Female</option><option value="male">Male</option>
+            <option value="non_binary">Non-binary</option><option value="self_describe">Another gender</option><option value="prefer_not">Prefer not to say</option></select></div>
+          <div class="field"><label for="vlAge">Age group</label><select id="vlAge" required>
+            <option value="">Choose…</option><option>18-24</option><option>25-34</option><option>35-44</option><option>45-54</option><option>55-64</option><option>65+</option></select></div>
+          <div class="field"><label for="vlSeverity">Speech difficulty severity (optional)</label><select id="vlSeverity" aria-describedby="vlSevHint">
+            <option value="">Prefer not to say</option><option value="none">No speech difficulty</option><option value="mild">Mild</option>
+            <option value="moderate">Moderate</option><option value="severe">Severe</option><option value="varies">It varies</option><option value="unsure">Unsure</option></select>
+            <span class="hint" id="vlSevHint">Your own description, or what a clinician told you. Not used to judge your recording.</span></div>
+        </div>
+      </div>
+      <div class="card" id="vlCard">
+        <div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap">
+          <p class="eyebrow" style="color:var(--muted)" id="vlPromptLabel">Read this aloud</p>
+          <button class="btn btn--ghost" type="button" id="vlNewPrompt">Different prompt</button></div>
+        <p class="prompt" id="vlPrompt" lang="en"></p>
+        <div id="vlPanel"></div>
+        <div class="field"><label for="vlText">What you actually said</label>
+          <textarea id="vlText" rows="3" maxlength="500" aria-describedby="vlTextHint"></textarea>
+          <span class="hint" id="vlTextHint">Type exactly what you said, even if it differs from the prompt.</span>
+          <div class="btn-row"><button class="btn btn--ghost" type="button" id="vlSame">Same as prompt</button>
+            <button class="btn btn--ghost" type="button" id="vlAuto" hidden>Suggest transcript (experimental)</button></div>
+        </div>
+        <fieldset class="field" style="border:0;padding:0;margin:0;display:grid;gap:10px">
+          <legend>Consent for this recording</legend>
+          <label class="check"><input type="checkbox" id="vlConsent"><span>Store this recording privately and use it for speech research. <small>Required to contribute.</small></span></label>
+          <label class="check"><input type="checkbox" id="vlTrain"><span>Also allow it to be used to train AI speech models. <small>Optional. Model training may not be reversible later.</small></span></label>
+        </fieldset>
+        <div class="msg" id="vlMsg" role="status"></div>
+        <button class="btn btn--primary" type="button" id="vlSubmit" disabled>Submit recording</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div class="grid" style="gap:14px;align-content:start"><span class="nav__logo"><img src="/static/brand/vaani-symbol.svg" alt="" width="34" height="34"><span class="wordmark">VAANI</span></span>
+        <p class="muted small" style="max-width:36ch">EVERY VOICE DESERVES TO BE HEARD. A speech technology and research platform. Not a medical device.</p></div>
+      <div><h4>Product</h4><ul><li><a href="#/app/recognize">Speech Recognition</a></li><li><a href="#/app/insights">Speech Insights</a></li><li><a href="#/app/practice">Practice Studio</a></li><li><a href="#/app/voice-lab">Voice Lab</a></li></ul></div>
+      <div><h4>Platform</h4><ul><li><a href="#/about">About</a></li><li><a href="#/how-it-works">How It Works</a></li><li><a href="#/research">Research &amp; Impact</a></li><li><a href="#/contribute">Contribute</a></li></ul></div>
+      <div><h4>Legal</h4><ul><li><a href="#/privacy">Privacy &amp; Consent</a></li><li><a href="#/contact">Contact</a></li></ul></div>
+    </div>
+    <div class="footer__base"><span>© VAANI | वाणी</span><span>AI outputs are experimental and are not a diagnosis.</span></div>
+  </div>
+</footer>
+
+<div class="sr-only" aria-live="polite" id="announce"></div>
+<script src="/static/app.js"></script>
+</body>
+</html>

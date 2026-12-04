@@ -1,0 +1,8 @@
+flask
+librosa
+soundfile
+scikit-learn
+joblib
+kagglehub
+datasets
+faster-whisper

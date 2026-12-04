@@ -1,0 +1,70 @@
+[Parallel(n_jobs=-1)]: Using backend LokyBackend with 22 concurrent workers.
+TORGO speakers: {'F01': 268, 'F03': 1425, 'F04': 698, 'FC01': 420, 'FC02': 2261, 'FC03': 1997, 'M01': 772, 'M02': 809, 'M03': 837, 'M04': 719, 'M05': 651, 'MC01': 2216, 'MC02': 1159, 'MC03': 1728, 'MC04': 1675}
+UA-Speech speakers: {'ua_F02': ('moderate', 5355), 'ua_F03': ('severe', 5184), 'ua_F04': ('moderate', 5251), 'ua_F05': ('mild', 5355), 'ua_M01': ('severe', 2805), 'ua_M04': ('severe', 3825), 'ua_M05': ('moderate', 5355), 'ua_M07': ('moderate', 5355), 'ua_M08': ('mild', 5355), 'ua_M09': ('mild', 5355), 'ua_M10': ('mild', 5355), 'ua_M11': ('moderate', 2846)}
+[Parallel(n_jobs=-1)]: Done  28 tasks      | elapsed:    2.0s
+[Parallel(n_jobs=-1)]: Done 132 tasks      | elapsed:    2.4s
+[Parallel(n_jobs=-1)]: Done 561 tasks      | elapsed:    3.4s
+[Parallel(n_jobs=-1)]: Done 1206 tasks      | elapsed:    4.5s
+[Parallel(n_jobs=-1)]: Done 1998 tasks      | elapsed:    6.1s
+[Parallel(n_jobs=-1)]: Done 2934 tasks      | elapsed:    8.3s
+[Parallel(n_jobs=-1)]: Done 4014 tasks      | elapsed:   10.1s
+[Parallel(n_jobs=-1)]: Done 5238 tasks      | elapsed:   12.7s
+[Parallel(n_jobs=-1)]: Done 6606 tasks      | elapsed:   16.3s
+[Parallel(n_jobs=-1)]: Done 8118 tasks      | elapsed:   20.7s
+[Parallel(n_jobs=-1)]: Done 9774 tasks      | elapsed:   25.3s
+[Parallel(n_jobs=-1)]: Done 11574 tasks      | elapsed:   30.0s
+[Parallel(n_jobs=-1)]: Done 13518 tasks      | elapsed:   35.5s
+[Parallel(n_jobs=-1)]: Done 15688 out of 15688 | elapsed:   40.8s finished
+clips per class (TORGO): {np.str_('mild'): 1800, np.str_('severe'): 2065, np.str_('none'): 4018, np.str_('moderate'): 571}  (UA-Speech): {np.str_('moderate'): 3000, np.str_('mild'): 2400, np.str_('severe'): 1799}
+
+=== Detection (TORGO, leave-one-speaker-out) ===
+Per clip:                0.697
+Per speaker (vote):      0.800 (15 speakers)
+Score cut-off -> healthy wrongly flagged / dysarthric caught (average of k clips per speaker):
+  k=1 cut=0.50: 0.33 / 0.74
+  k=1 cut=0.60: 0.19 / 0.64
+  k=1 cut=0.65: 0.14 / 0.57
+  k=1 cut=0.70: 0.10 / 0.49
+  k=3 cut=0.50: 0.26 / 0.75
+  k=3 cut=0.60: 0.11 / 0.64
+  k=3 cut=0.65: 0.06 / 0.59
+  k=3 cut=0.70: 0.03 / 0.53
+
+=== Severity grader (leave-one-speaker-out over 20 dysarthric speakers) ===
+All dysarthric clips:    0.512
+TORGO dysarthric clips:  0.533
+UA-Speech clips:         0.498
+              precision    recall  f1-score   support
+
+        mild       0.65      0.67      0.66      4200
+    moderate       0.45      0.44      0.45      3571
+      severe       0.41      0.40      0.41      3864
+
+    accuracy                           0.51     11635
+   macro avg       0.50      0.51      0.50     11635
+weighted avg       0.51      0.51      0.51     11635
+
+=== Cross-corpus severity (trained on one corpus, tested on the other) ===
+UA-Speech -> TORGO:      0.400
+TORGO -> UA-Speech:      0.344
+
+=== End-to-end 4-class on TORGO (detector + grader) ===
+Accuracy:                0.488
+              precision    recall  f1-score   support
+
+        none       0.69      0.66      0.68      4018
+        mild       0.15      0.19      0.17      1800
+    moderate       0.02      0.01      0.01       571
+      severe       0.54      0.54      0.54      2065
+
+    accuracy                           0.49      8454
+   macro avg       0.35      0.35      0.35      8454
+weighted avg       0.49      0.49      0.49      8454
+
+confusion (rows=true, cols=pred) ['none', 'mild', 'moderate', 'severe']
+[[2666 1251   17   84]
+ [1123  340    1  336]
+ [  18   18    5  530]
+ [  71  696  183 1115]]
+saved model.joblib
+exit 0
