@@ -130,7 +130,7 @@ def main():
     print(confusion_matrix(y[t], combined, labels=LABELS))
 
     model = {"detect": make().fit(X[t], y[t] != "none"), "severity": make().fit(X[dys], y[dys])}
-    joblib.dump(model, Path(__file__).parent / "model.joblib")
+    joblib.dump(model, Path(__file__).parent / "model.joblib", compress=3)  # 127 MB -> 30 MB, same trees
     print("saved model.joblib")
 
 

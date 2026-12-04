@@ -13,8 +13,6 @@ ua-speech/
 dys_demo/
 normal demo/
 
-# trained model: 127 MB, over GitHub's 100 MB file limit; rebuild with train.py
-model.joblib
 
 # old UI kit, no longer used by the VAANI front end
 static/assets/

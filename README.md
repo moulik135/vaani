@@ -1,3 +1,12 @@
+---
+title: VAANI
+emoji: 🗣️
+colorFrom: indigo
+colorTo: blue
+sdk: docker
+app_port: 7860
+---
+
 # VAANI | वाणी (formerly SpeechBridge)
 
 EVERY VOICE DESERVES TO BE HEARD.
@@ -17,7 +26,7 @@ Dysarthric speech recognition (speech-to-text), dysarthria detection and severit
 - Not built yet (needs backend work): roles/Research Console, medical-history questionnaire, consent withdrawal, data export/deletion, password reset/email, audio review statuses.
 
 ## Run
-`model.joblib` (the trained detector) is not in the repo because it is over GitHub's 100 MB limit, and the TORGO / UA-Speech data is not included either. The `train.py` step below rebuilds the model.
+`model.joblib` (the trained detector, 30 MB compressed) is in the repo; the TORGO / UA-Speech data is not. The `train.py` step below rebuilds the model.
 
 ```bash
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
@@ -26,6 +35,30 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/python test_app.py         # self-check of the API
 .venv/bin/python app.py              # open http://localhost:5055
 ```
+
+## Deploy (Railway)
+Railway builds the `Dockerfile` as is. Not free: the app keeps ~2-3 GB of RAM in use (Whisper `large-v3-turbo`), billed on the Hobby plan.
+1. railway.com > New Project > Deploy from GitHub repo (or `railway init && railway up` from this folder).
+2. Add a **Volume** to the service, mount path `/data`.
+3. Service Variables:
+   - `SPEECHBRIDGE_DB=/data/app.db` (accounts, recordings and the login-cookie key live on the volume and survive redeploys)
+   - `RAILWAY_RUN_UID=0` (the image runs as uid 1000, but volumes mount as root; without this the app can't write to `/data`)
+4. Settings > Networking > Generate Domain. Railway sets `PORT`; the container listens on it.
+
+To cut RAM/cost, change `ARG ASR=large-v3-turbo` to `small` in the Dockerfile (faster, less accurate).
+
+## Deploy (free, Hugging Face Spaces)
+Free CPU Spaces give 16 GB RAM, which Whisper `large-v3-turbo` needs. Other free hosts cap at 0.5-1 GB.
+1. Create a Space at huggingface.co/new-space with SDK **Docker** (blank template).
+2. In the Space's Settings > Variables and secrets, add a secret `SPEECHBRIDGE_SECRET` (any long random string, e.g. `python -c "import secrets;print(secrets.token_hex(32))"`).
+3. Upload (the 30 MB `model.joblib` goes too, the gitignored data does not):
+   ```bash
+   pip install -U huggingface_hub && hf auth login
+   hf upload <your-name>/<space-name> . . --repo-type space --exclude ".venv/*" "torgo-dataset/*" "ua-speech/*" "data/*" "dys_demo/*" "normal demo/*" ".git/*" "__pycache__/*" "*.log"
+   ```
+4. Open `https://<your-name>-<space-name>.hf.space` directly (not the framed page on huggingface.co: login cookies and the microphone are blocked inside the frame).
+
+Free Spaces have no persistent disk: accounts and contributed clips in `data/` are lost when the Space restarts or sleeps (after 48 h idle). Speech to text takes a few seconds per clip on the 2 free CPUs; change `ARG ASR=large-v3-turbo` to `small` in the Dockerfile for faster, less accurate results.
 
 ## How it works
 - Each speaker in TORGO gets a severity label (`speech_features.py`): F01/M01/M02/M04 are severe, M05 is moderate, F03/F04/M03 are mild, and the control speakers are none.
